@@ -1,0 +1,115 @@
+* { box-sizing: border-box; }
+:root {
+  --size: 200px;         /* cube size */
+  --face: calc(var(--size));
+  --bg: #0f1220;
+  --text: #e6e8f0;
+  --accent: #7aa2ff;
+}
+html, body {
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(1200px 800px at 50% 30%, #1a2040 0%, #0b0d18 60%, #070912 100%);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+}
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+h1 { margin: 0 0 12px; font-weight: 700; letter-spacing: 0.3px; }
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 10px 12px;
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+}
+.controls input[type="range"] {
+  width: 160px;
+}
+.controls button {
+  appearance: none;
+  border: 1px solid rgba(255,255,255,0.16);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.controls button:hover { border-color: rgba(255,255,255,0.3); }
+
+.scene {
+  width: min(90vw, 520px);
+  height: min(90vw, 520px);
+  max-width: 520px;
+  max-height: 520px;
+  margin: 18px auto;
+  perspective: 900px;                /* depth */
+  perspective-origin: 50% 40%;
+  touch-action: none;                 /* allow pointer drag */
+}
+
+.cube {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  margin: auto;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 80ms linear;  /* small smoothing when dragging */
+}
+
+.face {
+  position: absolute;
+  width: var(--face);
+  height: var(--face);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  letter-spacing: 1px;
+  user-select: none;
+  backdrop-filter: blur(2px);
+  /* subtle inner glow */
+  box-shadow:
+    inset 0 0 40px rgba(255,255,255,0.06),
+    0 12px 24px rgba(0,0,0,0.35);
+}
+
+/* Color each face a bit differently */
+.face--front  { background: linear-gradient(145deg, #2a6cff55, #2a6cff22); }
+.face--back   { background: linear-gradient(145deg, #ff2a6c55, #ff2a6c22); }
+.face--right  { background: linear-gradient(145deg, #2aff6c55, #2aff6c22); }
+.face--left   { background: linear-gradient(145deg, #ffaa2a55, #ffaa2a22); }
+.face--top    { background: linear-gradient(145deg, #7a7aff55, #7a7aff22); }
+.face--bottom { background: linear-gradient(145deg, #2affff55, #2affff22); }
+
+/* Position faces */
+.face--front  { transform: translateZ(calc(var(--size) / 2)); }
+.face--back   { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+.face--right  { transform: rotateY(90deg)  translateZ(calc(var(--size) / 2)); }
+.face--left   { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+.face--top    { transform: rotateX(90deg)  translateZ(calc(var(--size) / 2)); }
+.face--bottom { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+
+/* Responsive: scale cube to scene */
+.scene .cube {
+  transform-origin: center center;
+}
+@media (max-width: 600px) {
+  :root { --size: 160px; }
+}
+.hint {
+  opacity: 0.7;
+  font-size: 0.9rem;
+  text-align: center;
+}

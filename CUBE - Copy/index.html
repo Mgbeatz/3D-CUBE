@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Spinning Cube</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <h1>3D Spinning Cube</h1>
+
+    <div class="controls">
+      <label>
+        <input type="checkbox" id="autoRotate" checked />
+        Auto-rotate
+      </label>
+
+      <label for="speed">Speed</label>
+      <input type="range" id="speed" min="0" max="2" step="0.01" value="0.6" />
+      <button id="reset">Reset</button>
+    </div>
+
+    <div class="scene" id="scene">
+      <div class="cube" id="cube">
+        <div class="face face--front">FRONT</div>
+        <div class="face face--back">BACK</div>
+        <div class="face face--right">RIGHT</div>
+        <div class="face face--left">LEFT</div>
+        <div class="face face--top">TOP</div>
+        <div class="face face--bottom">BOTTOM</div>
+      </div>
+    </div>
+
+    <p class="hint">Tip: Drag on the cube (mouse or touch) to rotate it.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
